@@ -1,0 +1,4 @@
+apiVersion: v2
+name: driftchart
+description: ADC drift canary chart
+version: 1.0.0
