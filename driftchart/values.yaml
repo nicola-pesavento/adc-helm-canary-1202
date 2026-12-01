@@ -1,3 +1,3 @@
-marker: ADC_DRIFT_V2
+marker: ADC_DRIFT_REPRO_V1
 replicaCount: 1
 image: nginx:1.27-alpine
