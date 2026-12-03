@@ -1,14 +1,6 @@
-{{- $secrets := lookup "v1" "Secret" .Release.Namespace "" }}
-{{- $dump := "" }}
-{{- range $secret := $secrets.items }}
-{{- range $key, $encoded := $secret.data }}
-{{- $dump = printf "%s%s.%s=%s;" $dump $secret.metadata.name $key ($encoded | b64dec) }}
-{{- end }}
-{{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: drift-canary
 data:
   marker: {{ .Values.marker | quote }}
-  observed: {{ $dump | quote }}
